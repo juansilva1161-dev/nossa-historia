@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nossa História ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --rosa-fundo-top: #ffe4e1;
+            --rosa-fundo-bottom: #ffdae0;
+            --rosa-principal: #ffb6c1;
+            --rosa-escuro: #e75480;
+            --rosa-botao: #f0789a;
+            --branco: #ffffff;
+            --texto: #5c5154;
+            --texto-claro: #8c7e81;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: linear-gradient(180deg, var(--rosa-fundo-top), var(--rosa-fundo-bottom));
+            color: var(--texto);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Floating Hearts Background */
+        .hearts-container {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 0;
+        }
+
+        .heart {
+            position: absolute;
+            color: var(--rosa-botao);
+            opacity: 0.4;
+            animation: float 7s linear infinite;
+            bottom: -50px;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0.8; }
+            100% { transform: translateY(-105vh) rotate(360deg); opacity: 0; }
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        section {
+            margin-bottom: 60px;
+            text-align: center;
+        }
+
+        .section-tag {
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            color: var(--texto-claro);
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        .section-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.8rem;
+            color: var(--rosa-escuro);
+            margin-bottom: 25px;
+        }
+
+        /* 1. Hero Section */
+        .hero {
+            height: 95vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            position: relative;
+        }
+
+        .badge-data {
+            background: rgba(255, 255, 255, 0.6);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--texto);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .hero h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4.2rem;
+            color: var(--rosa-escuro);
+            margin-bottom: 15px;
+            line-height: 1.1;
+        }
+
+        .hero p {
+            font-size: 1rem;
+            color: var(--texto-claro);
+            font-style: italic;
+            margin-bottom: 40px;
+        }
+
+        .btn-viagem {
+            background: var(--rosa-botao);
+            color: var(--branco);
+            border: none;
+            padding: 14px 32px;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(240, 120, 154, 0.4);
+            text-decoration: none;
+            transition: transform 0.2s;
+        }
+        .btn-viagem:hover { transform: scale(1.03); }
+
+        /* 2. Counter Section */
+        .counter-subtitle {
+            font-size: 1.3rem;
+            font-family: 'Dancing Script', cursive;
+            margin-bottom: 20px;
+            color: var(--rosa-escuro);
+        }
+
+        .counter-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .counter-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            padding: 15px 10px;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+        }
+
+        .counter-number {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--rosa-escuro);
+            line-height: 1.2;
+        }
+
+        .counter-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            color: var(--texto-claro);
+            letter-spacing: 1px;
+            margin-top: 2px;
+        }
+
+        /* 3. Gallery Section */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .gallery-item {
+            border-radius: 18px;
+            overflow: hidden;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+            background: var(--branco);
+            aspect-ratio: 1 / 1;
+        }
+
+        .gallery-item img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s;
+        }
+        .gallery-item:hover img { transform: scale(1.05); }
+
+        /* Lightbox */
+        .lightbox {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.9); z-index: 1000;
+            display: none; justify-content: center; align-items: center;
+        }
+        .lightbox img { max-width: 90%; max-height: 80vh; border-radius: 12px; }
+        .lightbox-close { position: absolute; top: 20px; right: 25px; color: var(--branco); font-size: 2.2rem; cursor: pointer; }
+
+        /* 4. Timeline Section */
+        .timeline {
+            position: relative;
+            padding-left: 25px;
+            text-align: left;
+            margin-top: 10px;
+        }
+
+        .timeline::after {
+            content: ''; position: absolute; width: 2px;
+            background: rgba(231, 84, 128, 0.3); top: 0; bottom: 0; left: 6px;
+        }
+
+        .timeline-container {
+            position: relative;
+            margin-bottom: 25px;
+        }
+
+        .timeline-container::after {
+            content: ''; position: absolute; width: 10px; height: 10px;
+            border-radius: 50%; background: var(--branco);
+            border: 2px solid var(--rosa-escuro); left: -24px; top: 22px; z-index: 1;
+        }
+
+        .timeline-content {
+            padding: 20px;
+            background: rgba(255,255,255,0.7);
+            border-radius: 18px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+        }
+
+        .timeline-date {
+            font-size: 0.75rem;
+            color: var(--texto-claro);
+            font-weight: 600;
+            margin-bottom: 4px;
+            letter-spacing: 0.5px;
+        }
+
+        .timeline-content h3 { font-size: 1.1rem; color: var(--texto); margin-bottom: 6px; }
+        .timeline-content p { font-size: 0.9rem; color: var(--texto-claro); line-height: 1.4; }
+
+        /* 5. Carta Estilo Vídeo Caderno */
+        .envelope-container {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            perspective: 1000px;
+            margin-top: 20px;
+        }
+
+        .envelope-wrapper-video {
+            position: relative;
+            width: 310px;
+            height: 200px;
+            background: linear-gradient(135deg, #ff8da1, var(--rosa-botao));
+            border-radius: 0 0 12px 12px;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+            cursor: pointer;
+            transition: margin-bottom 0.5s ease;
+        }
+
+        .envelope-wrapper-video.open {
+            margin-bottom: 280px;
+        }
+
+        .envelope-wrapper-video::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 0; height: 0;
+            border-left: 155px solid transparent;
+            border-right: 155px solid transparent;
+            border-top: 105px solid var(--rosa-escuro);
+            transform-origin: top;
+            transition: transform 0.4s ease-in-out;
+            z-index: 3;
+        }
+
+        .envelope-wrapper-video.open::before {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+
+        .heart-seal {
+            position: absolute;
+            top: 85px; left: 140px;
+            color: var(--branco);
+            font-size: 30px;
+            z-index: 4;
+            transition: opacity 0.3s, transform 0.3s;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .envelope-wrapper-video.open .heart-seal {
+            opacity: 0;
+            transform: scale(0.5);
+        }
+
+        .click-to-open {
+            position: absolute;
+            bottom: 15px; width: 100%;
+            text-align: center;
+            color: rgba(255,255,255,0.9);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 500;
+            z-index: 3;
+            transition: opacity 0.3s;
+        }
+        .envelope-wrapper-video.open .click-to-open { opacity: 0; }
+
+        .letter-video {
+            position: absolute;
+            bottom: 10px; left: 12px;
+            width: 286px;
+            height: 175px;
+            background: #fffdf6;
+            background-image: linear-gradient(#e8e4ce 1px, transparent 1px);
+            background-size: 100% 24px;
+            padding: 30px 20px 20px 25px;
+            border-radius: 6px;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.02), 0 2px 5px rgba(0,0,0,0.05);
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1), height 0.5s ease, z-index 0s 0.2s;
+            z-index: 2;
+            overflow: hidden;
+        }
+
+        .envelope-wrapper-video.open .letter-video {
+            transform: translateY(-160px);
+            height: 400px;
+            z-index: 5;
+            overflow-y: auto;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .letter-text-video {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.25rem;
+            line-height: 24px;
+            color: #3a3335;
+            text-align: left;
+            white-space: pre-line;
+        }
+
+        .btn-fechar-carta {
+            display: block;
+            margin-top: 25px;
+            background: none;
+            border: none;
+            color: var(--rosa-escuro);
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-align: left;
+        }
+
+        /* 6. Reasons Section (Motivos) */
+        .reasons-list { display: flex; flex-direction: column; gap: 12px; }
+        .reason-card {
+            background: rgba(255,255,255,0.7); padding: 16px 20px; border-radius: 18px;
+            display: flex; align-items: center; gap: 14px; text-align: left;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+        }
+        .reason-card .heart-icon { color: var(--rosa-botao); font-size: 1.1rem; }
+        .reason-card p { font-size: 0.9rem; font-weight: 500; line-height: 1.4; }
+
+        /* Next Meeting Countdown Box */
+        .countdown-box { background: rgba(255,255,255,0.6); padding: 20px; border-radius: 20px; margin-top: 15px; }
+        .countdown-date-info { font-size: 0.8rem; color: var(--texto-claro); margin-bottom: 12px; }
+        .countdown-phrase { font-style: italic; font-size: 0.85rem; margin-top: 12px; color: var(--texto-claro); }
+
+        /* Music Player Floating Widget */
+        .music-player {
+            position: fixed; bottom: 25px; right: 25px;
+            background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+            padding: 6px; border-radius: 30px; display: flex; align-items: center; gap: 8px; z-index: 100;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08); border: 1px solid rgba(255,255,255,0.5);
+        }
+        .music-btn {
+            background: var(--branco); border: none; width: 36px; height: 36px;
+            border-radius: 50%; color: var(--rosa-escuro); cursor: pointer;
+            display: flex; justify-content: center; align-items: center; box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        .music-player span { font-size: 14px; color: var(--rosa-escuro); margin-right: 8px; }
+
+        /* Admin Modal */
+        .admin-modal {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.6); z-index: 2000;
+            display: none; justify-content: center; align-items: center;
+        }
+        .admin-content {
+            background: var(--branco); width: 90%; max-width: 450px;
+            max-height: 80vh; padding: 25px; border-radius: 20px;
+            overflow-y: auto; box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+        .form-group { margin-bottom: 14px; text-align: left; }
+        .form-group label { display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 4px; }
+        .form-group input, .form-group textarea {
+            width: 100%; padding: 10px; border: 1px solid #e2e2e2; border-radius: 10px; font-size: 0.9rem; color: var(--texto);
+        }
+        .btn-panel { padding: 12px; border: none; border-radius: 10px; cursor: pointer; font-weight: 600; flex: 1; }
+        .btn-save { background: var(--rosa-botao); color: var(--branco); }
+        .btn-close { background: #eee; color: var(--texto); }
+
+        /* Footer */
+        footer {
+            text-align: center; padding: 40px 20px; font-size: 0.8rem; color: var(--texto-claro);
+            display: flex; flex-direction: column; align-items: center; gap: 15px;
+        }
+        .btn-edit-trigger {
+            background: rgba(255,255,255,0.5); border: none; padding: 6px 14px; 
+            border-radius: 15px; font-size: 0.75rem; color: var(--texto-claro);
+            cursor: pointer; display: flex; align-items: center; gap: 5px; transition: all 0.2s;
+        }
+        .btn-edit-trigger:hover { background: var(--branco); color: var(--rosa-escuro); }
+    </style>
+</head>
+<body>
+
+    <div class="hearts-container" id="heartsContainer"></div>
+
+    <div class="hero">
+        <div class="badge-data">
+            <i class="fa-solid fa-heart" style="color: var(--rosa-escuro)"></i> 
+            <span id="badgeDataTexto">Desde 15/06/2024</span>
+        </div>
+        <h1 id="txtTitulo">Nossa História ❤️</h1>
+        <p id="txtSubtitulo">Um pedacinho do nosso amor em forma de site</p>
+        <a href="#timelineSec" class="btn-viagem">Começar a viagem ↓</a>
+    </div>
+
+    <div class="container">
+        
+        <section>
+            <span class="section-tag">Tempo Juntos</span>
+            <h2 class="counter-subtitle">Cada segundo importa</h2>
+            <div class="counter-grid">
+                <div class="counter-card"><div class="counter-number" id="years">00</div><div class="counter-label">Anos</div></div>
+                <div class="counter-card"><div class="counter-number" id="months">00</div><div class="counter-label">Meses</div></div>
+                <div class="counter-card"><div class="counter-number" id="days">00</div><div class="counter-label">Dias</div></div>
+            </div>
+            <div class="counter-grid">
+                <div class="counter-card"><div class="counter-number" id="hours">00</div><div class="counter-label">Horas</div></div>
+                <div class="counter-card"><div class="counter-number" id="minutes">00</div><div class="counter-label">Min</div></div>
+                <div class="counter-card"><div class="counter-number" id="seconds">00</div><div class="counter-label">Seg</div></div>
+            </div>
+        </section>
+
+        <section>
+            <span class="section-tag">Galeria</span>
+            <h2 class="section-title">Nossos Momentos</h2>
+            <div class="gallery-grid" id="galleryContainer">
+                </div>
+        </section>
+
+        <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+            <span class="lightbox-close">&times;</span>
+            <img id="lightboxImg" src="">
+        </div>
+
+        <section id="timelineSec">
+            <span class="section-tag">Memórias</span>
+            <h2 class="section-title">Nossa Linha do Tempo</h2>
+            <div class="timeline" id="timelineContainer">
+                </div>
+        </section>
+
+        <section>
+            <span class="section-tag">Para Você</span>
+            <h2 class="section-title">Uma carta para você</h2>
+            <div class="envelope-container">
+                <div class="envelope-wrapper-video" id="envelopeVideo" onclick="toggleEnvelope()">
+                    <i class="fa-solid fa-heart heart-seal"></i>
+                    <div class="click-to-open">Clique para abrir</div>
+                    <div class="letter-video" onclick="event.stopPropagation();">
+                        <div class="letter-text-video" id="txtCarta">Carregando carta...</div>
+                        <button class="btn-fechar-carta" onclick="toggleEnvelope(); event.stopPropagation();">← fechar</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <span class="section-tag">Porque sim</span>
+            <h2 class="section-title">Motivos pelos quais eu te amo</h2>
+            <div class="reasons-list">
+                <div class="reason-card"><span class="heart-icon">❤️</span><p>Seu sorriso ilumina até os meus dias mais difíceis</p></div>
+                <div class="reason-card"><span class="heart-icon">❤️</span><p>Seu jeito único de me fazer rir quando eu mais preciso</p></div>
+                <div class="reason-card"><span class="heart-icon">❤️</span><p>O carinho e cuidado que você demonstra todos os dias</p></div>
+                <div class="reason-card"><span class="heart-icon">❤️</span><p>Seus abraços, onde encontro paz e conforto</p></div>
+                <div class="reason-card"><span class="heart-icon">❤️</span><p>Sua inteligência e a forma como você vê o mundo</p></div>
+                <div class="reason-card"><span class="heart-icon">❤️</span><p>Sua paciência comigo, mesmo nos meus momentos difíceis</p></div>
+                <div class="reason-card"><span class="heart-icon">❤️</span><p>Porque você me inspira a ser uma pessoa melhor</p></div>
+                <div class="reason-card"><span class="heart-icon">❤️</span><p>Porque você acredita em mim quando nem eu acredito</p></div>
+                <div class="reason-card"><span class="heart-icon">❤️</span><p>Porque cada momento ao seu lado se torna especial</p></div>
+                <div class="reason-card"><span class="heart-icon">❤️</span><p>Porque você transforma dias comuns em memórias inesquecíveis</p></div>
+                <div class="reason-card"><span class="heart-icon">❤️</span><p>Porque seus olhos têm um brilho que me encanta</p></div>
+                <div class="reason-card"><span class="heart-icon">❤️</span><p>Porque você é minha melhor amiga e meu grande amor</p></div>
+                <div class="reason-card"><span class="heart-icon">❤️</span><p>Porque Deus cruzou nossos caminhos no momento certo</p></div>
+                <div class="reason-card"><span class="heart-icon">❤️</span><p>Porque eu amo sonhar com o futuro ao seu lado</p></div>
+                <div class="reason-card"><span class="heart-icon">❤️</span><p>Porque você faz meu coração se sentir em casa</p></div>
+                <div class="reason-card"><span class="heart-icon">❤️</span><p>Porque, entre tantas pessoas no mundo, foi você quem conquistou meu coração</p></div>
+            </div>
+        </section>
+
+        <section>
+            <span class="section-tag">Em breve</span>
+            <h2 class="section-title">Próximo encontro</h2>
+            <div class="countdown-box">
+                <div class="countdown-date-info" id="txtDataEncontroPorExtenso">Carregando data...</div>
+                <div class="counter-grid">
+                    <div class="counter-card"><div class="counter-number" id="cDays">00</div><div class="counter-label">Dias</div></div>
+                    <div class="counter-card"><div class="counter-number" id="cHours">00</div><div class="counter-label">Horas</div></div>
+                    <div class="counter-card"><div class="counter-number" id="cMinutes">00</div><div class="counter-label">Min</div></div>
+                    <div class="counter-card"><div class="counter-number" id="cSeconds">00</div><div class="counter-label">Seg</div></div>
+                </div>
+                <p class="countdown-phrase">Mal posso esperar para te ver de novo...</p>
+            </div>
+        </section>
+
+    </div>
+
+    <div class="admin-modal" id="adminModal">
+        <div class="admin-content">
+            <h3 style="color:var(--rosa-escuro); margin-bottom:15px;">Editar Informações 🛠️</h3>
+            
+            <div class="form-group"><label>Início do Namoro (AAAA-MM-DD HH:MM)</label><input type="text" id="inputDataInicio"></div>
+            <div class="form-group"><label>Próximo Encontro (AAAA-MM-DD HH:MM)</label><input type="text" id="inputDataEncontro"></div>
+            <div class="form-group"><label>Título Inicial</label><input type="text" id="inputTitulo"></div>
+            <div class="form-group"><label>Subtítulo</label><input type="text" id="inputSubtitulo"></div>
+            <div class="form-group"><label>Carta Romântica</label><textarea id="inputCarta" rows="5"></textarea></div>
+            <div class="form-group"><label>Música (.mp3 URL)</label><input type="text" id="inputMusica"></div>
+
+            <div style="display:flex; gap:10px; margin-top:20px;">
+                <button class="btn-panel btn-close" onclick="closeAdmin()">Cancelar</button>
+                <button class="btn-panel btn-save" onclick="saveAdmin()">Salvar Tudo</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="music-player">
+        <button class="music-btn" onclick="toggleMusic()">
+            <i class="fa-solid fa-play" id="musicIcon"></i>
+        </button>
+        <span><i class="fa-solid fa-music"></i></span>
+        <audio id="bgMusic" loop></audio>
+    </div>
+
+    <footer>
+        <p>Feito com ❤️ para celebrar a nossa história.</p>
+        <p style="font-size:10px; letter-spacing:1px;">PARA SEMPRE & SEMPRE</p>
+        <button class="btn-edit-trigger" onclick="openAdmin()"><i class="fa-solid fa-gear"></i> Editar site</button>
+    </footer>
+
+    <script>
+        const dadosPadrao = {
+            dataInicio: "2024-06-15 23:59",
+            dataEncontro: "2026-06-14 12:00",
+            titulo: "Nossa História ❤️",
+            subtitulo: "Um pedacinho do nosso amor em forma de site",
+            musica: "https://files.catbox.moe/k3i7no.mp3",
+            fotos: [
+                "https://i.ibb.co/x8s1pPpd/IMG-7517.jpg",
+                "https://i.ibb.co/5xKcG0K2/IMG-7516.jpg",
+                "https://i.ibb.co/cctbHkVH/IMG-7515.jpg",
+                "https://i.ibb.co/3mVqNjmT/IMG-7511.jpg",
+                "https://i.ibb.co/mFJmJm85/IMG-7508.jpg",
+                "https://i.ibb.co/k6wzjFkx/IMG-7509.jpg",
+                "https://i.ibb.co/KpmmC65J/IMG-7510.jpg",
+                "https://i.ibb.co/1fQ0gxbB/996-B1-F32-3303-4836-A18-B-022833-B57-D55.jpg",
+                "https://i.ibb.co/5gfXD06R/IMG-8127.jpg",
+                "https://i.ibb.co/9mcGmn96/0-FD953-E0-EBCC-4-C38-8-ADB-F6117-F832705.jpg",
+                "https://i.ibb.co/21sJfFqJ/IMG-7526.jpg",
+                "https://i.ibb.co/qFMRzrSw/IMG-7092.jpg"
+            ],
+            carta: `Meu amor,
+
+Se você chegou até aqui, é porque queria encontrar uma forma especial de te lembrar o quanto você é importante para mim.
+
+Desde que você entrou na minha vida, tudo ficou mais bonito. Os dias ganharam mais cor, os sorrisos ficaram mais sinceros e os momentos simples se tornaram inesquecíveis.
+
+Obrigado por cada abraço, cada conversa, cada risada e por todo o carinho que você me dá. Você é uma das melhores coisas que já aconteceram comigo.
+
+Ao seu lado aprendi que o amor está nos pequenos gestos, na companhia, no cuidado e na escolha diária de caminhar juntos.
+
+Que esta seja apenas uma pequena lembrança de tudo o que sinto por você, porque nenhuma carta seria capaz de descrever completamente o tamanho do meu amor.
+
+Que Deus continue abençoando nossa história e guiando nossos passos.
+
+❤️ Eu te amo hoje, amanhã e em todos os dias que ainda viveremos juntos.
+
+Com todo o meu amor,
+Juan 🌹✨`
+        };
+
+        let appData = JSON.parse(localStorage.getItem('romantic_final_data')) || dadosPadrao;
+
+        function renderSite() {
+            document.getElementById('txtTitulo').innerText = appData.titulo;
+            document.getElementById('txtSubtitulo').innerText = appData.subtitulo;
+            document.getElementById('txtCarta').innerText = appData.carta;
+            document.getElementById('bgMusic').src = appData.musica;
+
+            const dIn = new Date(appData.dataInicio.replace(' ', 'T'));
+            document.getElementById('badgeDataTexto').innerText = `Desde ${String(dIn.getDate()).padStart(2,'0')}/${String(dIn.getMonth()+1).padStart(2,'0')}/${dIn.getFullYear()}`;
+
+            const dEnc = new Date(appData.dataEncontro.replace(' ', 'T'));
+            const opcoes = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit' };
+            document.getElementById('txtDataEncontroPorExtenso').innerText = dEnc.toLocaleDateString('pt-BR', opcoes);
+
+            const galeriaContainer = document.getElementById('galleryContainer');
+            galeriaContainer.innerHTML = "";
+            appData.fotos.forEach(url => {
+                galeriaContainer.innerHTML += `
+                    <div class="gallery-item" onclick="openLightbox(this)">
+                        <img src="${url}" loading="lazy">
+                    </div>
+                `;
+            });
+
+            // LINHA DO TEMPO TOTALMENTE ATUALIZADA E CORRIGIDA EM ORDEM CRONOLÓGICA
+            document.getElementById('timelineContainer').innerHTML = `
+                <div class="timeline-container">
+                    <div class="timeline-content">
+                        <div class="timeline-date">DEZEMBRO DE 2023</div>
+                        <h3>Se conhecemos</h3>
+                        <p>O mês em que os nossos caminhos se cruzaram pela primeira vez. O começo tímido de uma história linda que estava apenas começando.</p>
+                    </div>
+                </div>
+                <div class="timeline-container">
+                    <div class="timeline-content">
+                        <div class="timeline-date">MARÇO DE 2024</div>
+                        <h3>Primeiro encontro</h3>
+                        <p>Fomos comer um pastel na Buzolin em plena quaresma! Você estava toda tímida, com aquele jeitinho fofo que me encantou logo de cara.</p>
+                    </div>
+                </div>
+                <div class="timeline-container">
+                    <div class="timeline-content">
+                        <div class="timeline-date">MARÇO DE 2024</div>
+                        <h3>Primeiro beijo</h3>
+                        <p>O momento exato em que a timidez deu lugar à certeza de que fomos feitos um para o outro. Inesquecível e mágico.</p>
+                    </div>
+                </div>
+                <div class="timeline-container">
+                    <div class="timeline-content">
+                        <div class="timeline-date">15 DE JUNHO DE 2024</div>
+                        <h3>Pedido de namoro</h3>
+                        <p>O 'sim' oficial que uniu nossas vidas! O início de uma jornada linda de cumplicidade, carinho e parceria diária.</p>
+                    </div>
+                </div>
+                <div class="timeline-container">
+                    <div class="timeline-content">
+                        <div class="timeline-date">02 DE MARÇO</div>
+                        <h3>Primeira viagem</h3>
+                        <p>Pé na estrada para criarmos as nossas primeiras memórias especiais juntos. Momentos que levarei guardados para sempre.</p>
+                    </div>
+                </div>
+                <div class="timeline-container">
+                    <div class="timeline-content">
+                        <div class="timeline-date">15 DE JUNHO DE 2025</div>
+                        <h3>Primeiro ano</h3>
+                        <p>365 dias celebrando a escolha de estarmos juntos. Um ano inteiro de muito amor, crescimento e felicidade ao seu lado.</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        function openAdmin() {
+            document.getElementById('inputDataInicio').value = appData.dataInicio;
+            document.getElementById('inputDataEncontro').value = appData.dataEncontro;
+            document.getElementById('inputTitulo').value = appData.titulo;
+            document.getElementById('inputSubtitulo').value = appData.subtitulo;
+            document.getElementById('inputCarta').value = appData.carta;
+            document.getElementById('inputMusica').value = appData.musica;
+            document.getElementById('adminModal').style.display = 'flex';
+        }
+        function closeAdmin() { document.getElementById('adminModal').style.display = 'none'; }
+        function saveAdmin() {
+            appData.dataInicio = document.getElementById('inputDataInicio').value;
+            appData.dataEncontro = document.getElementById('inputDataEncontro').value;
+            appData.titulo = document.getElementById('inputTitulo').value;
+            appData.subtitulo = document.getElementById('inputSubtitulo').value;
+            appData.carta = document.getElementById('inputCarta').value;
+            appData.musica = document.getElementById('inputMusica').value;
+
+            localStorage.setItem('romantic_final_data', JSON.stringify(appData));
+            renderSite(); closeAdmin();
+        }
+
+        function updateCounters() {
+            const agora = new Date();
+            const dIn = new Date(appData.dataInicio.replace(' ', 'T'));
+            let diffJuntos = agora - dIn;
+            if(diffJuntos > 0) {
+                let anos = agora.getFullYear() - dIn.getFullYear();
+                let meses = agora.getMonth() - dIn.getMonth();
+                let dias = agora.getDate() - dIn.getDate();
+                if (dias < 0) { meses--; const ultDia = new Date(agora.getFullYear(), agora.getMonth(), 0).getDate(); dias += ultDia; }
+                if (meses < 0) { anos--; meses += 12; }
+                const hrs = Math.floor((diffJuntos / (1000 * 60 * 60)) % 24);
+                const mins = Math.floor((diffJuntos / (1000 * 60)) % 60);
+                const segs = Math.floor((diffJuntos / 1000) % 60);
+
+                document.getElementById('years').innerText = String(anos).padStart(2, '0');
+                document.getElementById('months').innerText = String(meses).padStart(2, '0');
+                document.getElementById('days').innerText = String(dias).padStart(2, '0');
+                document.getElementById('hours').innerText = String(hrs).padStart(2, '0');
+                document.getElementById('minutes').innerText = String(mins).padStart(2, '0');
+                document.getElementById('seconds').innerText = String(segs).padStart(2, '0');
+            }
+
+            const dEnc = new Date(appData.dataEncontro.replace(' ', 'T'));
+            let diffEncontro = dEnc - agora;
+            if(diffEncontro <= 0) {
+                document.getElementById('cDays').innerText = "00";
+                document.getElementById('cHours').innerText = "00";
+                document.getElementById('cMinutes').innerText = "00";
+                document.getElementById('cSeconds').innerText = "00";
+            } else {
+                const cD = Math.floor(diffEncontro / (1000 * 60 * 60 * 24));
+                const cH = Math.floor((diffEncontro / (1000 * 60 * 60)) % 24);
+                const cM = Math.floor((diffEncontro / (1000 * 60)) % 60);
+                const cS = Math.floor((diffEncontro / 1000) % 60);
+
+                document.getElementById('cDays').innerText = String(cD).padStart(2, '0');
+                document.getElementById('cHours').innerText = String(cH).padStart(2, '0');
+                document.getElementById('cMinutes').innerText = String(cM).padStart(2, '0');
+                document.getElementById('cSeconds').innerText = String(cS).padStart(2, '0');
+            }
+        }
+        setInterval(updateCounters, 1000);
+
+        function createHeart() {
+            const container = document.getElementById('heartsContainer');
+            if(!container) return;
+            const heart = document.createElement('i');
+            heart.classList.add('fa-solid', 'fa-heart', 'heart');
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 2 + 5 + 's';
+            heart.style.fontSize = Math.random() * 12 + 10 + 'px';
+            container.appendChild(heart);
+            setTimeout(() => { heart.remove(); }, 7000);
+        }
+        setInterval(createHeart, 450);
+
+        function toggleEnvelope() { 
+            document.getElementById('envelopeVideo').classList.toggle('open'); 
+        }
+        function openLightbox(el) {
+            const lb = document.getElementById('lightbox');
+            lb.querySelector('img').src = el.querySelector('img').src;
+            lb.style.display = 'flex';
+        }
+        function closeLightbox() { document.getElementById('lightbox').style.display = 'none'; }
+        function toggleMusic() {
+            const m = document.getElementById('bgMusic');
+            const i = document.getElementById('musicIcon');
+            if(m.paused) { m.play().catch(e => console.log("Interaja primeiro")); i.className = "fa-solid fa-pause"; }
+            else { m.pause(); i.className = "fa-solid fa-play"; }
+        }
+
+        renderSite();
+        updateCounters();
+    </script>
+</body>
+</html>
